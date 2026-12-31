@@ -4,14 +4,12 @@ class Solution(object):
         :type nums: List[int]
         :rtype: int
         """
-        left_sum = 0
-        
-        total_sum = sum(nums)
-        
+        total = sum(nums)
+        left_window = 0
+        right_window = total
         for i , num in enumerate(nums):
-            if left_sum == (total_sum - left_sum - num):
+            right_window -= num
+            if left_window == right_window:
                 return i
-            left_sum += num
-        return -1 
-        
-
+            left_window += num
+        return -1
